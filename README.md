@@ -40,10 +40,12 @@ classification accuracy.
 
 ## Data
 
-Labelled spam and ham emails from the public [Enron email corpus](https://www.cs.cmu.edu/~./enron/),
-preprocessed to lower-case CSV rows of `index,label,text` (label `0` = ham, `1` = spam,
-`2` = unclassified). The training and test sets used are in [`dataFiles/`](dataFiles); the IDF outputs
-and small test sets used during development are in [`sampleFiles/`](sampleFiles). The Python helpers
+Labelled spam and ham came from the public SpamAssassin corpus and an Enron-derived spam collection;
+the unlabelled emails to classify came from the [Enron email corpus](https://www.cs.cmu.edu/~./enron/).
+All were preprocessed to lower-case CSV rows of `index,label,text` (label `0` = ham, `1` = spam,
+`2` = unclassified). [`dataFiles/`](dataFiles) holds the labelled sets and unclassified sets of 10 to
+about 2,500 emails; the larger inputs used in the report's benchmarks are not included. The IDF
+outputs and small test sets used during development are in [`sampleFiles/`](sampleFiles). The Python helpers
 in [`scripts/`](scripts) cleaned the data and drove the benchmark runs.
 
 ## Build and run
@@ -61,6 +63,8 @@ java pj2 jar=project.jar MakeIdfScoreSeq ham.csv spam.csv unclassified.csv idf.c
 # 2. Classify with k nearest neighbours (parallel; EmailClassifierSeq for the sequential version)
 java pj2 jar=project.jar cores=12 EmailClassifierSmp <k> ham.csv spam.csv unclassified.csv idf.csv
 ```
+
+The benchmark runs used `k` = 100.
 
 ## Contributors
 
